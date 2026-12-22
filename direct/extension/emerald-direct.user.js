@@ -5,12 +5,13 @@
 // @description  Emerald Direct: управление Яндекс Музыкой, эквалайзер и Emerald Pulse (экспериментально)
 // @match        https://music.yandex.ru/*
 // @match        https://music.yandex.com/*
-// @run-at       document-start
-// @inject-into  page
+// @run-at       document-end
+// @inject-into  auto
 // @grant        none
 // ==/UserScript==
 (()=>{
 'use strict';
+try{
 const VER='0.9.0-alpha.1',KEY='emerald-direct:',FREQ=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const BUILTIN=[['Ровный',[0,0,0,0,0,0,0,0,0,0]],['Бас',[5,5,4,2,0,0,0,0,0,0]],['Вокал',[0,-2,-2,0,2,4,4,2,0,0]],['Объём',[3,2,0,-1,-1,0,1,2,3,3]],['Мягкий',[1,2,2,1,0,-1,-2,-3,-3,-4]]];
 const RX={next:/след|next|вперед|вперёд/i,prev:/пред|prev|назад/i,shuffle:/перемеш|shuffle|вперемешку/i,repeat:/повтор|repeat|loop/i};
@@ -228,4 +229,6 @@ function tick(){if(!ui.open)return;if(!document.hidden)render();syncPulse()}
 function boot(){if(!document.documentElement.contains(host))document.documentElement.appendChild(host);renderPresets();paintVals();pre2();flags();setInterval(()=>{watch();tick()},500)}
 document.addEventListener('visibilitychange',()=>{syncPulse()});
 if(document.documentElement)boot();else document.addEventListener('readystatechange',boot,{once:true});
+}catch(err){try{const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;background:#4a1d1d;color:#fff;padding:8px;border-radius:10px;font:12px system-ui';d.textContent='Emerald Direct: ошибка запуска: '+(err&&err.message||err);(document.body||document.documentElement).appendChild(d)}catch{}}
 })();
+
