@@ -15,5 +15,5 @@ function addYandexEmbed(){
 }
 $('ymadd').onclick=addYandexEmbed;
 $('ymclear').onclick=()=>{ymPlayer.replaceChildren();ymInput.value='';try{localStorage.removeItem('emerald-yandex-embed')}catch{}ymStatus.textContent='Встроенный плеер удалён.'};
-try{const saved=localStorage.getItem('emerald-yandex-embed');if(saved){ymInput.value=saved;addYandexEmbed()}}catch{}
+const defaultYandexEmbed='https://music.yandex.ru/iframe/playlist/864734625/3';try{const saved=localStorage.getItem('emerald-yandex-embed')||defaultYandexEmbed;ymInput.value=saved;addYandexEmbed()}catch{ymInput.value=defaultYandexEmbed;addYandexEmbed()}
 </script></body></html>
